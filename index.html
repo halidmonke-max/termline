@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Termline</title>
+<meta name="description" content="Your term as a transit map. Focus timer, spaced cards, sources you can ask, words and a study log in one place.">
+<meta name="theme-color" content="#16110e">
+<!-- Everything loads from this folder. It talks to two places only: the shared boards and rooms (Supabase), and Termline's own server for Claude, once the student says yes. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://termline-study.netlify.app; img-src 'self' data: blob:; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preload" href="fonts/atkinson-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/corben-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/tools.css">
+</head>
+<body>
+<div class="app">
+  <nav class="rail" aria-label="Rooms">
+    <a class="brand" href="#line" aria-label="Termline home">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 21h9l6-12h9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="9" r="4.5" fill="var(--panel)" stroke="currentColor" stroke-width="3"/></svg>
+      <b>Termline</b>
+    </a>
+    <div class="nav" id="nav"></div>
+    <a class="runPill" id="runPill" href="#focus"><i></i><span></span><b class="num"></b></a>
+    <div class="railFoot" id="railFoot"></div>
+  </nav>
+  <main id="main">
+    <section class="room" id="room-home" aria-labelledby="h-home"></section>
+    <section class="room" id="room-study" aria-labelledby="h-study"></section>
+    <section class="room" id="room-line" aria-labelledby="h-line"></section>
+    <section class="room" id="room-focus" aria-labelledby="h-focus"></section>
+    <section class="room" id="room-cards" aria-labelledby="h-cards"></section>
+    <section class="room" id="room-sources" aria-labelledby="h-sources"></section>
+    <section class="room" id="room-exam" aria-labelledby="h-exam"></section>
+    <section class="room" id="room-words" aria-labelledby="h-words"></section>
+    <section class="room" id="room-ranks" aria-labelledby="h-ranks"></section>
+    <section class="room" id="room-shop" aria-labelledby="h-shop"></section>
+    <section class="room" id="room-store" aria-labelledby="h-store"></section>
+    <section class="room" id="room-log" aria-labelledby="h-log"></section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/logic.js"></script>
+<script src="js/study.js"></script>
+<script src="js/thesaurus.js"></script>
+<script src="js/safe.js"></script>
+<script src="js/core.js"></script>
+<script src="js/brain.js"></script>
+<script src="js/claude.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/solve-maths.js"></script>
+<script src="js/solve-science.js"></script>
+<script src="js/bank/physics.js"></script>
+<script src="js/bank/chemistry.js"></script>
+<script src="js/bank/biology.js"></script>
+<script src="js/tutor.js"></script>
+<script src="js/files.js"></script>
+<script src="js/scan.js"></script>
+<script src="js/map.js"></script>
+<script src="js/window.js"></script>
+<script src="js/train.js"></script>
+<script src="js/kapi-art.js"></script>
+<script src="js/iso.js"></script>
+<script src="js/walk.js"></script>
+<script src="js/sheet.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/pay.js"></script>
+<script src="js/supporter.js"></script>
+<script src="js/studyscene.js"></script>
+<script src="js/world.js"></script>
+<script src="js/music.js"></script>
+<script src="js/capy.js"></script>
+<script src="js/notecraft.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/kapibits.js"></script>
+<script src="js/quizcraft.js"></script>
+<script src="js/ownai.js"></script>
+<script src="js/quizplay.js"></script>
+<script src="js/rooms/home.js"></script>
+<script src="js/rooms/solve.js"></script>
+<script src="js/rooms/study.js"></script>
+<script src="js/rooms/line.js"></script>
+<script src="js/rooms/focus.js"></script>
+<script src="js/rooms/cards.js"></script>
+<script src="js/rooms/sources.js"></script>
+<script src="js/rooms/exam.js"></script>
+<script src="js/rooms/words.js"></script>
+<script src="js/rooms/ranks.js"></script>
+<script src="js/together.js"></script>
+<script src="js/rooms/together.js"></script>
+<script src="js/rooms/shop.js"></script>
+<script src="js/rooms/log.js"></script>
+<script src="js/boot.js"></script>
+<script src="js/tutorial.js"></script>
+<script src="js/accounts.js"></script>
+<script src="js/brainsetup.js"></script>
+</body>
+</html>
