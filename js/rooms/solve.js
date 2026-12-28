@@ -44,7 +44,7 @@
       if (!cur.sol && !cur.fail) {
         const r = await TL.own.solve(text, { stopped: () => !mine() || cur.quit, onLive: (p) => { if (mine()) { cur.live = p; live(); } }, onStep: (k) => { if (mine()) { cur.note = NOTES[k]; live(); } } }); if (!mine()) return finish('');
         if (r) { cur.sol = r; keep(text, r.answer); }
-        else cur.fail = (miss && !miss.words ? miss.miss + ' ' : 'Termline\'s solver does not know this one. ') + (TL.brain && TL.brain.supported() ? 'The study brain can try it. Turn it on in You, then Settings.' : 'This device cannot run the study brain, but Claude can help.');
+        else cur.fail = (miss && !miss.words ? miss.miss + ' ' : 'Termline\'s solver does not know this one. ') + (TL.brain && TL.brain.supported() ? 'The study brain can try it. Turn it on in You, then Settings.' : 'This device cannot run the study brain' + (TL.claude && !TL.claude.off ? ', but Claude can help.' : '. Try asking it in fewer words, with all the numbers and units.'));
       }
     } catch (e) { if (mine()) { if (e.why === 'stopped') { cur = null; draft = { text, image }; } else cur.fail = e.message; } }
     if (mine() && cur) cur.busy = false; finish(here() || !cur || !cur.sol ? '' : 'Your question is solved'); draw();
@@ -55,7 +55,7 @@
 
   /* ---------- Drawing ---------- */
   const SURE = { exact: ['Worked out exactly', 'Termline\'s own solver did this one, with no guessing.', 1], both: ['Checked by the exact solver', 'Claude and Termline\'s own solver got the same answer.', 1],
-    twice: ['Checked twice', 'Claude worked it out twice and got the same answer.', 1], ways: ['Checked two ways', 'The study brain worked it out, and the calculator got the same answer.', 1], sure: ['From Termline\'s own notes', 'This answer is written in the app, not made up on the spot.', 1],
+    twice: ['Checked twice', 'Claude worked it out twice and got the same answer.', 1], ways: ['Two tries agreed', 'The study brain got the same answer twice. It is a small AI and can misread a question, so check that the steps make sense.'], sure: ['From Termline\'s own notes', 'This answer is written in the app, not made up on the spot.', 1],
     near: ['The closest answer in Termline\'s notes', 'It may not be exactly what you asked, so read the question it answers first.'],
     settled: ['Settled by another try', 'The first tries did not match, so another one decided. Check this one with your teacher.'], unsure: ['Not sure about this one', 'The tries gave different answers. Use the steps for ideas, and check with your teacher.'],
     helped: ['Written by the study brain', 'It used Termline\'s own notes on this topic, but it is a small AI and can still be wrong.'], brain: ['Not checked', 'The study brain wrote this. It is a small AI and can be wrong.'], '': ['Not double-checked', 'There was no time for a second try, so check this one yourself.'] };

@@ -9,7 +9,7 @@
   /* ---------- Physics ---------- */
   // unit as written -> [what it measures, how many SI units, SI unit]
   const UNITS = [
-    ['J/(kg °C)', 'c', 1, 'J/kg °?C|J/\\(kg °?C\\)|J kg-1 °?C-1|J/\\(kg K\\)|J/kgK|J/kg K'], ['J/kg', 'L', 1, 'J/kg'], ['kg/m³', 'rho', 1, 'kg/m3|kg m-3'], ['g/cm³', 'rho', 1000, 'g/cm3|g cm-3'],
+    ['J/(kg °C)', 'c', 1, 'J/kg ?°? ?C|J/\\(kg °?C\\)|J kg-1 °?C-1|J/\\(kg K\\)|J/kgK|J/kg K'], ['J/kg', 'L', 1, 'J/kg'], ['kg/m³', 'rho', 1, 'kg/m3|kg m-3'], ['g/cm³', 'rho', 1000, 'g/cm3|g cm-3'],
     ['km/h', 'v', 1 / 3.6, 'km/h|kmh|km per hour|kph'], ['m/s²', 'a', 1, 'm/s2|m s-2|m/s/s|m/s\\^2'], ['m/s', 'v', 1, 'm/s|m s-1|metres per second'], ['cm/s', 'v', .01, 'cm/s'], ['N/kg', 'g', 1, 'N/kg'], ['N m', 'M', 1, 'N ?m'], ['kWh', 'E', 3.6e6, 'kWh'],
     ['kPa', 'p', 1e3, 'kPa'], ['Pa', 'p', 1, 'Pa|N/m2'], ['kN', 'F', 1e3, 'kN'], ['N', 'F', 1, 'N|newtons?'], ['MJ', 'E', 1e6, 'MJ'], ['kJ', 'E', 1e3, 'kJ'], ['J', 'E', 1, 'J|joules?'], ['MW', 'P', 1e6, 'MW'], ['kW', 'P', 1e3, 'kW'], ['W', 'P', 1, 'W|watts?'],
     ['kV', 'V', 1e3, 'kV'], ['V', 'V', 1, 'V|volts?'], ['mA', 'I', 1e-3, 'mA'], ['A', 'I', 1, 'A|amps?|amperes?'], ['kΩ', 'R', 1e3, 'k ?(?:Ω|Ω|ohms?)'], ['Ω', 'R', 1, 'Ω|Ω|ohms?'], ['mC', 'Q', 1e-3, 'mC'], ['MHz', 'f', 1e6, 'MHz'], ['kHz', 'f', 1e3, 'kHz'], ['Hz', 'f', 1, 'Hz|hertz'],
@@ -158,5 +158,6 @@
     return { kind: 'half-life', topic: 'Radioactivity', title: 'Amount left', read: 'Half-life ' + hl[1] + ' ' + hl[2] + ', after ' + tm[1] + ' ' + tm[2] + (amt ? ', starting with ' + amt[1] + u : ''), answer: amt ? neat(v) + u : '1/' + 2 ** n, values: [v], exact: true, check: null, steps: [{ t: 'Count the half-lives', m: tm[1] + ' ÷ ' + hl[1] + ' = ' + n, why: 'Time passed ÷ half-life.' }, { t: 'Halve it that many times', m: chain, why: 'Half of what is left decays in every half-life.' }] };
   }
 
+  S.chem = { atoms, mr, working, sub, digits, NAMES, balance }; // js/solve-words.js uses these
   S.EXTRA.push((t) => (/\bbalance\b/i.test(t) || /[A-Z][a-z]?[\d₂-₉]*.*(→|->)/.test(t) && !/\bmass|volume|mol/i.test(t) ? balance(t) : null), halfLife, circuits, efficiency, moles, physics);
 })(window.TL = window.TL || {});

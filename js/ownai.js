@@ -78,6 +78,11 @@
     });
     r.steps = r.steps.slice(0, 9); r.answer = r.answer.replace(/^\s*[-•]\s*/, '').trim(); return r;
   }
+  /* A small model often explains well but forgets the layout. Its plain sentences are still the answer, so keep them. */
+  function loose(out, r) {
+    const free = plain(out).split('\n').map(l => l.trim()).filter(l => l && !/^(?:step\s*)?\d+\s*[.):]/i.test(l) && !/^(?:idea|(?:final\s+)?answer)\s*:\s*$/i.test(l)).map(l => l.replace(/^(?:idea|(?:final\s+)?answer)\s*:\s*/i, '').replace(/^[-•*]\s*/, '')).filter(l => /[a-z]{3}/i.test(l) && l !== r.idea);
+    return r.answer ? r : Object.assign(r, { answer: free.join(' ').slice(0, 900) || (r.steps.length ? 'See the points above' : r.idea) });
+  }
   const isSum = (t) => /\d/.test(t) && /\b(how (much|many|long|far|fast|old|tall|high|big|heavy|often)|calculate|find|work out|what (is|was|will|are)|determine|total|cost|percent|probability|average|estimate|evaluate|solve)\b/i.test(t);
   const WORK = 'You are a careful maths and science tutor for 15 year olds. Solve the question yourself. Reply in exactly this layout and write nothing else:\nIdea: one plain sentence saying which rule or formula to use\n1. what you do: the working with its numbers and units\n2. what you do next: the working\nAnswer: only the final answer with its unit\nUse 2 to 6 steps. Write each sum in full, as in 12 × 3 = 36. No LaTeX and no bold.\n\nFor the question "A shop sells pens at $2 each and a book for $5. Sam buys 3 pens and the book. How much does he pay?" the reply is:\nIdea: Find the cost of the pens, then add the book.\n1. Cost of the pens: 3 × 2 = 6 dollars\n2. Add the book: 6 + 5 = 11 dollars\nAnswer: $11';
   const LINE = 'Turn the question into ONE line of arithmetic that gives its answer. Use only numbers, + - * / ^ ( ) and sqrt( ). No words, no letters, no units, no equals sign, no explanation.\nQuestion: A shop sells pens at $2 each and a book for $5. Sam buys 3 pens and the book. How much does he pay?\n3*2+5\nQuestion: A $80 coat is reduced by 15%. What is the sale price?\n80*(1-15/100)';
@@ -92,10 +97,10 @@
     if (known.sure) return fromBank(known.sure, text, 'sure');
     if (!brain) return !isSum(text) && known.near ? fromBank(known.near, text, 'near') : null;
     const give = (r, checked) => ({ by: 'brain', checked, read: text, topic: '', idea: r.idea, steps: r.steps, answer: r.answer, check: '', trap: '', next: '', nextAnswer: '' });
-    const live = (x) => { if (o.onLive) o.onLive(parse(x)); };
+    const live = (x) => { if (o.onLive) { const r = parse(x); o.onLive(isSum(text) ? r : loose(x, r)); } };
     if (!isSum(text)) {
-      const r = parse(await TL.brain.ask(TELL + (known.facts.length ? '\n\nFacts that are true (use the ones that fit the question):\n- ' + known.facts.slice(0, 4).join('\n- ') : ''), text, { temperature: .2, maxTokens: 420, onText: live })); quit();
-      if (!r.answer) r.answer = r.steps.length ? 'See the points above' : ''; return r.answer ? give(r, known.facts.length ? 'helped' : '') : null;
+      const said = await TL.brain.ask(TELL + (known.facts.length ? '\n\nFacts that are true (use the ones that fit the question):\n- ' + known.facts.slice(0, 4).join('\n- ') : ''), text, { temperature: .2, maxTokens: 420, onText: live }), r = loose(said, parse(said)); quit();
+      return r.answer ? give(r, known.facts.length ? 'helped' : '') : null;
     }
     const tryIt = async (temperature, extra) => { const r = parse(await TL.brain.ask(WORK, text + (extra || ''), { temperature, maxTokens: 520, onText: live })); quit(); r.proof = proof(r.steps.map(s => s.m || s.t).join('\n')); return r; };
     let a = await tryIt(.1); say('line');
@@ -108,5 +113,5 @@
     if (!b.proof.bad.length && same2) return give(b, 'settled');
     return give(b.proof.bad.length && !a.proof.bad.length ? a : b.answer ? b : a, 'unsure');
   }
-  TL.own = { solve, recall, proof, calc, parse, isSum, lineOf };
+  TL.own = { solve, recall, proof, calc, parse, loose, isSum, lineOf };
 })(window.TL = window.TL || {});
